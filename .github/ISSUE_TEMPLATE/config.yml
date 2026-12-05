@@ -1,0 +1,17 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Usul Tool Baru: Kitab Cloudflare"
+    url: https://github.com/ridloabelian/awesome-cloudflare-id
+    about: Ajukan tool/starter Cloudflare (Workers, Pages, D1, R2) langsung ke repo Kitab Cloudflare, bukan repo induk.
+  - name: "Usul Tool Baru: Kitab Google"
+    url: https://github.com/ridloabelian/awesome-google-free-id
+    about: Ajukan tool/template Google (Apps Script, Sheets, Blogger, Firebase, AI Studio) langsung ke repo Kitab Google.
+  - name: "Usul Tool Baru: Kitab Supabase"
+    url: https://github.com/ridloabelian/awesome-supabase-id
+    about: Ajukan tool/boilerplate Supabase langsung ke repo Kitab Supabase.
+  - name: "Usul Tool Baru: Kitab Telegram"
+    url: https://github.com/ridloabelian/awesome-telegram-infra-id
+    about: Ajukan library/template Telegram Bot & Mini Apps langsung ke repo Kitab Telegram.
+  - name: "Usul Tool Baru: Kitab Oracle Cloud"
+    url: https://github.com/ridloabelian/awesome-oracle-free-id
+    about: Ajukan script/stack Always Free Oracle Cloud langsung ke repo Kitab Oracle Cloud.
