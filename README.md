@@ -131,7 +131,7 @@ Untuk yang butuh kontrol penuh & beban berat, tetap Rp 0.
 
 - **Jenis gratis:** bedakan free tier, Always Free, trial, dan layanan yang memerlukan kartu verifikasi.
 - **Audit katalog:** indeks lintas Kitab tersedia di [`CATALOG_AUDIT.md`](CATALOG_AUDIT.md), dan setiap Kitab menyimpan `CATALOG_AUDIT.md` berisi status `Official`, `Community`, `Experimental`, atau `Archived`, stars, last push, dan keberadaan README upstream.
-- **Pemeliharaan:** GitHub Actions menjalankan pemeriksaan link mingguan (dan manual lewat `workflow_dispatch`) serta membuka issue bila menemukan kegagalan.
+- **Pemeliharaan:** GitHub Actions menjalankan pemeriksaan link otomatis pada setiap perubahan Markdown (push/PR) maupun jadwal mingguan (dengan retry dan `GITHUB_TOKEN`), serta memperbarui atau membuka issue bila menemukan kegagalan pada audit terjadwal.
 - **Freeze ekspansi:** tidak menambah ekosistem baru sebelum mendapat pengguna, star, issue, dan PR pertama.
 
 ## 🤝 Kontribusi

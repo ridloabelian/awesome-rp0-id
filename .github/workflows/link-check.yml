@@ -2,6 +2,16 @@ name: Weekly link audit
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "**/*.md"
+      - ".github/workflows/link-check.yml"
+  pull_request:
+    paths:
+      - "**/*.md"
+      - ".github/workflows/link-check.yml"
   schedule:
     - cron: "17 3 * * 1"
 
@@ -18,18 +28,31 @@ jobs:
         run: mkdir -p lychee
       - name: Check links
         uses: lycheeverse/lychee-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           args: >-
             --verbose
             --no-progress
+            --max-retries 3
+            --retry-wait-time 5
             --accept 200,206,429
             --exclude "github\.com/ridloabelian/.*/stargazers"
-            README.md CONTRIBUTING.md CATALOG_AUDIT.md
+            README.md CONTRIBUTING.md CATALOG_AUDIT.md LAUNCH_POST.md
           fail: true
-      - name: Create issue when links fail
-        if: failure()
+      - name: Find existing broken-link issue
+        id: find-issue
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ISSUE_NUM=$(gh issue list --repo "${{ github.repository }}" --label broken-link --state open --limit 1 --json number --jq '.[0].number // ""')
+          echo "number=$ISSUE_NUM" >> "$GITHUB_OUTPUT"
+      - name: Create or update issue when links fail
+        if: failure() && github.event_name == 'schedule'
         uses: peter-evans/create-issue-from-file@v5
         with:
+          issue-number: ${{ steps.find-issue.outputs.number }}
           title: "chore: weekly link audit found broken links"
           content-filepath: ./lychee/out.md
           labels: maintenance,broken-link
