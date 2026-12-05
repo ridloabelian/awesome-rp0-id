@@ -16,9 +16,22 @@ Dikurasi khusus untuk solopreneur, *indie hacker*, dan developer Indonesia yang 
 
 </div>
 
-> **Audit:** Terakhir diverifikasi **2026-07-15**. Kuota dan kebijakan dapat berubah; cek [sumber resmi](https://github.com/ridloabelian/awesome-rp0-id) sebelum implementasi.
+> **Audit:** Terakhir diverifikasi **2026-12-05**. Kuota dan kebijakan dapat berubah; cek [sumber resmi free tier](#-sumber-resmi-free-tier) dan [indeks audit katalog](CATALOG_AUDIT.md) sebelum implementasi.
 >
 > **Disclaimer:** Stack Nol Rupiah adalah proyek komunitas independen. Tidak berafiliasi dengan atau didukung oleh Cloudflare, Google, Supabase, Telegram, maupun Oracle. Seluruh merek dan logo adalah milik pemegangnya masing-masing.
+
+---
+
+## Daftar Isi
+
+- [🧭 Filosofi](#-filosofi)
+- [📚 5 Kitab (Klik untuk Menyelam)](#-5-kitab-klik-untuk-menyelam)
+- [🤔 Kapan Pakai yang Mana?](#-kapan-pakai-yang-mana)
+- [🏗️ Resep Kombinasi Populer](#-resep-kombinasi-populer)
+- [📊 Ringkasan Free Tier](#-ringkasan-free-tier)
+- [🔗 Sumber Resmi Free Tier](#-sumber-resmi-free-tier)
+- [🧪 Governance & Audit](#-governance--audit)
+- [🤝 Kontribusi](#-kontribusi)
 
 ---
 
@@ -37,10 +50,10 @@ Repo ini adalah **peta**. Setiap "Kitab" di bawah adalah koleksi mendalam tools,
 | Kitab | Ekosistem | Paling Cocok Untuk | Fokus |
 |-------|-----------|--------------------|-------|
 | [**⛅️ Kitab Cloudflare**](https://github.com/ridloabelian/awesome-cloudflare-id) | Cloudflare Workers/Pages/D1/R2 | Developer, web app skalabel | Edge & Serverless |
-| [**✨ Kitab Google**](https://github.com/ridloabelian/awesome-google-free-id) | Apps Script, Sheets, Firebase, Gemini/AI Studio | Operator bisnis, non-coder | Automasi & AI |
+| [**✨ Kitab Google**](https://github.com/ridloabelian/awesome-google-free-id) | Apps Script, Sheets, Blogger, Firebase, AI Studio & Gemini API | Operator bisnis, non-coder | Automasi & AI |
 | [**⚡️ Kitab Supabase**](https://github.com/ridloabelian/awesome-supabase-id) | Supabase (Postgres, Auth, Realtime) | Developer SaaS | Database & Backend |
-| [**✈️ Kitab Telegram**](https://github.com/ridloabelian/awesome-telegram-infra-id) | Telegram Bot API & MTProto | Bisnis berbasis chat (Indo banget) | Infra Chat, Storage & Notif |
-| [**🗄️ Kitab Oracle Cloud**](https://github.com/ridloabelian/awesome-oracle-free-id) | Oracle Always Free (sesuai kapasitas/ketentuan) | Butuh VPS/Docker/DB berat | Compute Penuh (VPS) |
+| [**✈️ Kitab Telegram**](https://github.com/ridloabelian/awesome-telegram-infra-id) | Telegram Bot API & MTProto | Bisnis berbasis chat (Indo banget) | Infra Chat, Mini Apps, Notif & File Non-Kritis |
+| [**🗄️ Kitab Oracle Cloud**](https://github.com/ridloabelian/awesome-oracle-free-id) | Oracle Always Free (sesuai kapasitas/ketentuan) | Butuh VPS/Docker/DB berat | Linux VM / Compute Penuh (VPS) |
 
 ---
 
@@ -50,15 +63,15 @@ Bingung mulai dari mana? Ikuti panduan cepat ini:
 
 | Kebutuhan Anda | Gunakan | Kenapa |
 |----------------|---------|--------|
-| **Landing page / web statis** | Cloudflare Pages / Firebase Hosting | Gratis, cepat, SSL otomatis |
+| **Landing page / blog statis** | Cloudflare Pages / Firebase Hosting / Blogger | Gratis, cepat, SSL otomatis |
 | **API / backend logic** | Cloudflare Workers / Supabase Edge Functions | Serverless, skala otomatis |
 | **Database SQL** | Supabase (Postgres) / Cloudflare D1 | SQL penuh gratis |
-| **Auth / login** | Supabase Auth / Firebase Auth | 50rb+ user gratis |
+| **Auth / login** | Supabase Auth / Firebase Auth | Supabase 50rb MAU gratis; Firebase tergantung metode login |
 | **Automasi & cron (non-coder)** | Google Apps Script | Backend + scheduler tanpa server |
-| **AI / chatbot** | Google AI Studio (Gemini) | Free tier berbeda menurut model/akun; cek AI Studio |
-| **Bot jualan / CRM chat** | Telegram Bot | Gratis total, orang Indo pakai WA/TG |
+| **AI / chatbot** | Google AI Studio / Gemini API | Eksperimen di AI Studio; free tier API berbeda menurut model/project/akun/region |
+| **Bot jualan / CRM chat** | Telegram Bot | Bot API gratis (dengan rate limit platform), cocok untuk pasar chat Indonesia |
 | **Object storage / distribusi file** | Cloudflare R2; Telegram hanya non-kritis | R2 punya kontrak object storage; Telegram tidak |
-| **Butuh Docker / server beneran** | Oracle Cloud Always Free | Resource Always Free sesuai kapasitas & kebijakan |
+| **Butuh Docker / server beneran** | Oracle Cloud Always Free | Linux VM Always Free sesuai kapasitas, region, dan verifikasi kartu/HP |
 | **Notifikasi ke HP** | Telegram Bot | 1 baris curl, realtime |
 
 ---
@@ -72,37 +85,53 @@ Kekuatan sesungguhnya muncul saat mengombinasikan beberapa ekosistem:
 
 Stack SaaS Rp 0 paling populer 2026. Skalabel, cepat, gratis sampai ribuan pengguna.
 
+> ⚠️ **Catatan risiko:** Proyek Supabase Free dapat di-*pause* otomatis setelah 7 hari inaktif, dan wajib mengaktifkan Row Level Security (RLS) pada setiap tabel agar data pengguna tidak bocor.
+
 ### 🥈 The Business Automation Stack
 > **Google Apps Script** (backend + cron) + **Google Sheets** (database) + **Telegram Bot** (notifikasi & CRM) + **Gemini** (AI)
 
 Untuk operator bisnis/UMKM. Tanpa coding berat, automasi penuh.
+
+> ⚠️ **Catatan risiko:** Apps Script memiliki batas 6 menit per eksekusi dan total runtime trigger 90 menit/hari untuk akun consumer (`@gmail.com`). Pada Gemini API free tier, prompt dan respons dapat digunakan Google untuk meningkatkan produk—hindari mengirim data sensitif.
 
 ### 🥉 The Self-Hosted Power Stack
 > **Oracle Cloud** (VPS gratis) + **Coolify/Dokploy** (PaaS) + **PocketBase** (backend 1 file) + **Cloudflare** (DNS & proteksi)
 
 Untuk yang butuh kontrol penuh & beban berat, tetap Rp 0.
 
+> ⚠️ **Catatan risiko:** Oracle Always Free memerlukan verifikasi kartu dan nomor HP saat daftar, rawan mengalami *Out of Capacity* di region ramai, dan instance idle dapat di-*reclaim*—siapkan backup rutin di luar VM.
+
 ---
 
 ## 📊 Ringkasan Free Tier
 
-| Ekosistem | Compute | Database | Storage | Highlight |
-|-----------|---------|----------|---------|-----------|
-| **Cloudflare** | 100rb req/hari | D1 5GB | R2 10GB (egress gratis) | Edge global, egress gratis |
-| **Google** | Apps Script 90 mnt/hari | Sheets/Firestore | Drive 15GB | Gemini AI gratis |
-| **Supabase** | Edge Func 500rb/bln | Postgres 500MB | 1GB | 50rb MAU auth |
-| **Telegram** | Bot API dengan rate limit | — | File berbasis platform, tanpa SLA | Notifikasi & chat automation |
-| **Oracle** | 4-core ARM + 24GB RAM | Autonomous DB 2×20GB | 200GB block | VPS penuh permanen |
+| Ekosistem | Jenis & Verifikasi | Compute | Database | Storage | Highlight & Batasan Kritis |
+|-----------|--------------------|---------|----------|---------|----------------------------|
+| **Cloudflare** | `Free Tier` (Workers/Pages/D1 tanpa kartu; **R2 perlu kartu/PayPal**) | Workers 100rb req/hari (10ms CPU) | D1 500MB/DB (total 5GB, maks 10 DB) | R2 10GB-bln (egress gratis) | Edge global, egress R2 gratis; di atas kuota R2 ditagih pay-as-you-go |
+| **Google** | `Free Tier` (tanpa kartu untuk Apps Script/Spark/AI Studio) | Apps Script trigger 90 mnt/hari (6 mnt/run) | Sheets / Firestore Spark (1GB) | Drive 15GB (gabungan akun) | AI Studio ≠ Gemini API; Cloud Functions butuh Blaze |
+| **Supabase** | `Free Tier` (tanpa kartu; maks 2 proyek aktif) | Edge Func 500rb/bln | Postgres 500MB | 1GB (egress 5GB/bln) | 50rb MAU auth; auto-pause setelah 7 hari inaktif |
+| **Telegram** | `Gratis ber-rate-limit` (perlu akun/HP Telegram) | Bot API dengan rate limit | — | File platform non-kritis, tanpa SLA | Notifikasi, CRM chat & Mini Apps; bukan pengganti DB/object storage |
+| **Oracle Cloud** | `Always Free` (**perlu kartu & HP verifikasi**) | Ampere A1 ekuivalen 2 OCPU + 12GB RAM + 2× AMD Micro | Autonomous DB 2×20GB | 200GB block + 20GB object | Linux VM penuh; rawan Out of Capacity & reclaim saat idle |
 
-> ⚠️ Semua angka adalah acuan umum & bisa berubah. Selalu cek halaman resmi masing-masing penyedia. Detail lengkap + peringatan ada di dalam tiap Kitab.
+> ⚠️ Semua angka adalah acuan umum & bisa berubah. Selalu cek [sumber resmi free tier](#-sumber-resmi-free-tier). Detail lengkap + peringatan ada di dalam tiap Kitab.
+
+---
+
+## 🔗 Sumber Resmi Free Tier
+
+- **Cloudflare:** [Workers Limits](https://developers.cloudflare.com/workers/platform/limits/) · [D1 Limits](https://developers.cloudflare.com/d1/platform/limits/) · [R2 Pricing](https://developers.cloudflare.com/r2/pricing/)
+- **Google:** [Apps Script Quotas](https://developers.google.com/apps-script/guides/services/quotas) · [Firebase Pricing](https://firebase.google.com/pricing) · [Gemini API Pricing](https://ai.google.dev/gemini-api/docs/pricing) · [Gemini API Rate Limits](https://ai.google.dev/gemini-api/docs/rate-limits)
+- **Supabase:** [Supabase Pricing](https://supabase.com/pricing)
+- **Telegram:** [Telegram Bot API](https://core.telegram.org/bots/api) · [Telegram Bot FAQ](https://core.telegram.org/bots/faq)
+- **Oracle Cloud:** [Oracle Cloud Free Tier Resource Reference](https://docs.oracle.com/en-us/iaas/Content/FreeTier/resourceref.htm)
 
 ---
 
 ## 🧪 Governance & Audit
 
 - **Jenis gratis:** bedakan free tier, Always Free, trial, dan layanan yang memerlukan kartu verifikasi.
-- **Audit katalog:** setiap Kitab menyimpan `CATALOG_AUDIT.md` berisi status `Official`, `Community`, `Experimental`, atau `Archived`, stars, last push, dan keberadaan README upstream.
-- **Pemeliharaan:** GitHub Actions menjalankan pemeriksaan link mingguan dan membuka issue bila menemukan kegagalan.
+- **Audit katalog:** indeks lintas Kitab tersedia di [`CATALOG_AUDIT.md`](CATALOG_AUDIT.md), dan setiap Kitab menyimpan `CATALOG_AUDIT.md` berisi status `Official`, `Community`, `Experimental`, atau `Archived`, stars, last push, dan keberadaan README upstream.
+- **Pemeliharaan:** GitHub Actions menjalankan pemeriksaan link mingguan (dan manual lewat `workflow_dispatch`) serta membuka issue bila menemukan kegagalan.
 - **Freeze ekspansi:** tidak menambah ekosistem baru sebelum mendapat pengguna, star, issue, dan PR pertama.
 
 ## 🤝 Kontribusi
