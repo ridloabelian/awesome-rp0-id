@@ -16,7 +16,7 @@ Dikurasi khusus untuk solopreneur, *indie hacker*, dan developer Indonesia yang 
 
 </div>
 
-> **Audit:** Terakhir diverifikasi **2026-12-05**. Kuota dan kebijakan dapat berubah; cek [sumber resmi free tier](#-sumber-resmi-free-tier) dan [indeks audit katalog](CATALOG_AUDIT.md) sebelum implementasi.
+> **Audit:** Katalog baseline diverifikasi **2026-12-05**; ringkasan Telegram diperbarui **2026-12-09** mencakup Telegram Serverless (`@tgcloud/cli@0.3.0`). Kuota dan kebijakan dapat berubah; cek [sumber resmi free tier](#-sumber-resmi-free-tier) dan [indeks audit katalog](CATALOG_AUDIT.md) sebelum implementasi.
 >
 > **Disclaimer:** Stack Nol Rupiah adalah proyek komunitas independen. Tidak berafiliasi dengan atau didukung oleh Cloudflare, Google, Supabase, Telegram, maupun Oracle. Seluruh merek dan logo adalah milik pemegangnya masing-masing.
 
@@ -52,7 +52,7 @@ Repo ini adalah **peta**. Setiap "Kitab" di bawah adalah koleksi mendalam tools,
 | [**⛅️ Kitab Cloudflare**](https://github.com/ridloabelian/awesome-cloudflare-id) | Cloudflare Workers/Pages/D1/R2 | Developer, web app skalabel | Edge & Serverless |
 | [**✨ Kitab Google**](https://github.com/ridloabelian/awesome-google-free-id) | Apps Script, Sheets, Blogger, Firebase, AI Studio & Gemini API | Operator bisnis, non-coder | Automasi & AI |
 | [**⚡️ Kitab Supabase**](https://github.com/ridloabelian/awesome-supabase-id) | Supabase (Postgres, Auth, Realtime) | Developer SaaS | Database & Backend |
-| [**✈️ Kitab Telegram**](https://github.com/ridloabelian/awesome-telegram-infra-id) | Telegram Bot API & MTProto | Bisnis berbasis chat (Indo banget) | Infra Chat, Mini Apps, Notif & File Non-Kritis |
+| [**✈️ Kitab Telegram**](https://github.com/ridloabelian/awesome-telegram-infra-id) | Telegram Bot API, Serverless (`tgcloud`) & MTProto | Bisnis berbasis chat (Indo banget) | Infra Chat, Mini Apps, Notif & File Non-Kritis |
 | [**🗄️ Kitab Oracle Cloud**](https://github.com/ridloabelian/awesome-oracle-free-id) | Oracle Always Free (sesuai kapasitas/ketentuan) | Butuh VPS/Docker/DB berat | Linux VM / Compute Penuh (VPS) |
 
 ---
@@ -69,7 +69,7 @@ Bingung mulai dari mana? Ikuti panduan cepat ini:
 | **Auth / login** | Supabase Auth / Firebase Auth | Supabase 50rb MAU gratis; Firebase tergantung metode login |
 | **Automasi & cron (non-coder)** | Google Apps Script | Backend + scheduler tanpa server |
 | **AI / chatbot** | Google AI Studio / Gemini API | Eksperimen di AI Studio; free tier API berbeda menurut model/project/akun/region |
-| **Bot jualan / CRM chat** | Telegram Bot | Bot API gratis (dengan rate limit platform), cocok untuk pasar chat Indonesia |
+| **Bot jualan / CRM chat** | Telegram Bot + Telegram Serverless (`tgcloud`) / Cloudflare Workers | Bot API gratis (dengan rate limit platform) & Mini App native, cocok untuk pasar chat Indonesia |
 | **Object storage / distribusi file** | Cloudflare R2; Telegram hanya non-kritis | R2 punya kontrak object storage; Telegram tidak |
 | **Butuh Docker / server beneran** | Oracle Cloud Always Free | Linux VM Always Free sesuai kapasitas, region, dan verifikasi kartu/HP |
 | **Notifikasi ke HP** | Telegram Bot | 1 baris curl, realtime |
@@ -110,7 +110,7 @@ Untuk yang butuh kontrol penuh & beban berat, tetap Rp 0.
 | **Cloudflare** | `Free Tier` (Workers/Pages/D1 tanpa kartu; **R2 perlu kartu/PayPal**) | Workers 100rb req/hari (10ms CPU) | D1 500MB/DB (total 5GB, maks 10 DB) | R2 10GB-bln (egress gratis) | Edge global, egress R2 gratis; di atas kuota R2 ditagih pay-as-you-go |
 | **Google** | `Free Tier` (tanpa kartu untuk Apps Script/Spark/AI Studio) | Apps Script trigger 90 mnt/hari (6 mnt/run) | Sheets / Firestore Spark (1GB) | Drive 15GB (gabungan akun) | AI Studio ≠ Gemini API; Cloud Functions butuh Blaze |
 | **Supabase** | `Free Tier` (tanpa kartu; maks 2 proyek aktif) | Edge Func 500rb/bln | Postgres 500MB | 1GB (egress 5GB/bln) | 50rb MAU auth; auto-pause setelah 7 hari inaktif |
-| **Telegram** | `Gratis ber-rate-limit` (perlu akun/HP Telegram) | Bot API dengan rate limit | — | File platform non-kritis, tanpa SLA | Notifikasi, CRM chat & Mini Apps; bukan pengganti DB/object storage |
+| **Telegram** | `Gratis ber-rate-limit` (perlu akun/HP Telegram) | Bot API + Telegram Serverless (V8 isolate, kuota publik belum dirinci) | SQLite + KV/Cache per bot (tanpa FK/export CLI) | Mini App static (`tgcloud.ai`) & file non-kritis tanpa SLA | Zero-ops bot, Mini App & notifikasi; bukan pengganti DB/object storage produksi |
 | **Oracle Cloud** | `Always Free` (**perlu kartu & HP verifikasi**) | Ampere A1 ekuivalen 2 OCPU + 12GB RAM + 2× AMD Micro | Autonomous DB 2×20GB | 200GB block + 20GB object | Linux VM penuh; rawan Out of Capacity & reclaim saat idle |
 
 > ⚠️ Semua angka adalah acuan umum & bisa berubah. Selalu cek [sumber resmi free tier](#-sumber-resmi-free-tier). Detail lengkap + peringatan ada di dalam tiap Kitab.
@@ -122,7 +122,7 @@ Untuk yang butuh kontrol penuh & beban berat, tetap Rp 0.
 - **Cloudflare:** [Workers Limits](https://developers.cloudflare.com/workers/platform/limits/) · [D1 Limits](https://developers.cloudflare.com/d1/platform/limits/) · [R2 Pricing](https://developers.cloudflare.com/r2/pricing/)
 - **Google:** [Apps Script Quotas](https://developers.google.com/apps-script/guides/services/quotas) · [Firebase Pricing](https://firebase.google.com/pricing) · [Gemini API Pricing](https://ai.google.dev/gemini-api/docs/pricing) · [Gemini API Rate Limits](https://ai.google.dev/gemini-api/docs/rate-limits)
 - **Supabase:** [Supabase Pricing](https://supabase.com/pricing)
-- **Telegram:** [Telegram Bot API](https://core.telegram.org/bots/api) · [Telegram Bot FAQ](https://core.telegram.org/bots/faq)
+- **Telegram:** [Telegram Bot API](https://core.telegram.org/bots/api) · [Telegram Bot FAQ](https://core.telegram.org/bots/faq) · [Telegram Serverless](https://core.telegram.org/bots/serverless)
 - **Oracle Cloud:** [Oracle Cloud Free Tier Resource Reference](https://docs.oracle.com/en-us/iaas/Content/FreeTier/resourceref.htm)
 
 ---
